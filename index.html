@@ -7,54 +7,54 @@
 <style>
 @import url(https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap);
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,sans-serif;color:#f6effc;min-height:100vh;background:#1b2236 radial-gradient(at 75% 15%,#8a5a55,transparent 55%),radial-gradient(at 10% 70%,#31566b,transparent 55%);background-attachment:fixed;padding:max(72px,env(safe-area-inset-top)) 16px 40px}
-body.alt{background:#130f26 radial-gradient(at 20% 10%,#5b3a86,transparent 55%),radial-gradient(at 90% 80%,#1d5c68,transparent 55%)}
+body{font-family:system-ui,sans-serif;color:#f6effc;min-height:100vh;background:#0d0420 radial-gradient(at 75% 15%,#6b21a8,transparent 55%),radial-gradient(at 10% 70%,#4c1d95,transparent 55%);background-attachment:fixed;padding:max(72px,env(safe-area-inset-top)) 16px 40px}
+body.alt{background:#130f26 radial-gradient(at 20% 10%,#5b3a86,transparent 55%),radial-gradient(at 90% 80%,#6d28d9,transparent 55%)}
 main{max-width:430px;margin:auto;display:grid;gap:14px;text-align:center}
 .tools{position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));display:grid;gap:10px}
-button{width:46px;height:46px;border-radius:12px;border:1px solid #fff2;background:#171a22cc;color:#fff;font-size:20px;cursor:pointer}
-.ring{width:128px;height:128px;margin:auto;padding:5px;border-radius:50%;background:conic-gradient(#0ff,#a0f,#fd5,#0ff);box-shadow:0 0 30px #a855f799;animation:spin 8s linear infinite}
+button{width:46px;height:46px;border-radius:12px;border:1px solid #fff2;background:#2a1250cc;color:#fff;font-size:20px;cursor:pointer}
+.ring{width:128px;height:128px;margin:auto;padding:5px;border-radius:50%;background:conic-gradient(#c4a1ff,#7c3aed,#e9d5ff,#c4a1ff);box-shadow:0 0 30px #a855f799;animation:spin 8s linear infinite}
 .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#222;animation:spin 8s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ring,.ring img{animation:none}}
 h1{font-size:30px}
-.sub{color:#b9b6c6}
-.card{background:#20232acc;border:1px solid #fff2;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:center;text-align:left;backdrop-filter:blur(14px)}
+.sub{color:#cbb8e8}
+.card{background:#1a0b33cc;border:1px solid #fff2;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:center;text-align:left;backdrop-filter:blur(14px)}
 .card[hidden]{display:none}
 .info{flex:1;min-width:0}
 .info div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #art{width:104px;height:104px;border-radius:12px;object-fit:cover}
-#label{color:#4ade80;font-size:13px;font-weight:600}
+#label{color:#c4a1ff;font-size:13px;font-weight:600}
 .bar{height:7px;background:#fff2;border-radius:9px;margin:12px 0 5px}
-#fill{height:100%;width:0;background:#22c55e;border-radius:9px}
+#fill{height:100%;width:0;background:#a855f7;border-radius:9px}
 .times{display:flex;justify-content:space-between;font-size:12px;color:#aaa}
 .pic{position:relative;width:72px;height:72px;flex:none}
 #mini{width:100%;height:100%;border-radius:50%}
-#dot{position:absolute;right:0;bottom:0;width:20px;height:20px;border-radius:50%;border:4px solid #20232a;background:#80848e}
+#dot{position:absolute;right:0;bottom:0;width:20px;height:20px;border-radius:50%;border:4px solid #1a0b33;background:#80848e}
 #tag{font-size:12px;border:1px solid #fff3;border-radius:20px;padding:2px 9px;margin-left:6px}
 nav{justify-content:center;flex-wrap:wrap;border-radius:40px}
 a{color:inherit}
 nav a{text-decoration:none;font-weight:600;font-size:14px;padding:4px 6px}
 
 /* neon orbit theme */
-body{background:#07031a radial-gradient(at 50% 0,#3b0f6f,transparent 60%) fixed}
-body.alt{background:#020f14 radial-gradient(at 50% 0,#06545c,transparent 60%) fixed}
+body{background:#0d0420 radial-gradient(at 50% 0,#4c1d95,transparent 60%) fixed}
+body.alt{background:#10041f radial-gradient(at 50% 0,#4c1d95,transparent 60%) fixed}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.ring{width:150px;height:150px;background:conic-gradient(#21f3ff,#8b3dff,#ff3dbb,#ffd36b,#21f3ff);box-shadow:0 0 25px #ff3dbbaa,0 0 70px #8b3dffaa;animation-duration:4s}
+.ring{width:150px;height:150px;background:conic-gradient(#c4a1ff,#7c3aed,#a855f7,#e9d5ff,#c4a1ff);box-shadow:0 0 25px #a855f7aa,0 0 70px #7c3aedaa;animation-duration:4s}
 .ring img{animation-duration:4s}
-h1{font:800 34px Unbounded,system-ui,sans-serif;background:linear-gradient(90deg,#21f3ff,#ff3dbb,#ffd36b,#21f3ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 12px #ff3dbb88);overflow-wrap:anywhere}
+h1{font:800 34px Unbounded,system-ui,sans-serif;background:linear-gradient(90deg,#c4a1ff,#a855f7,#e9d5ff,#c4a1ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 12px #a855f788);overflow-wrap:anywhere}
 @keyframes flow{to{background-position:300%}}
-.card{border:2px solid transparent;background:linear-gradient(#120b2bdd,#120b2bdd) padding-box,linear-gradient(120deg,#21f3ff,#8b3dff44,#ff3dbb) border-box;box-shadow:0 10px 40px #8b3dff44;transition:transform .15s}
-#label{color:#21f3ff}
-#fill{background:linear-gradient(90deg,#21f3ff,#ff3dbb);box-shadow:0 0 10px #ff3dbb}
-nav a{border:1px solid #8b3dff;border-radius:20px;padding:6px 12px}
-nav a:hover,nav a:focus-visible{background:#8b3dff;box-shadow:0 0 16px #8b3dff}
+.card{border:2px solid transparent;background:linear-gradient(#1a0b33dd,#1a0b33dd) padding-box,linear-gradient(120deg,#c4a1ff,#7c3aed44,#a855f7) border-box;box-shadow:0 10px 40px #7c3aed44;transition:transform .15s}
+#label{color:#c4a1ff}
+#fill{background:linear-gradient(90deg,#c4a1ff,#a855f7);box-shadow:0 0 10px #a855f7}
+nav a{border:1px solid #7c3aed;border-radius:20px;padding:6px 12px}
+nav a:hover,nav a:focus-visible{background:#7c3aed;box-shadow:0 0 16px #7c3aed}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="tools">
-<button id="snd" aria-label="Play or pause music">🔇</button>
+<button id="snd" aria-label="Play or pause music">🎧</button>
 <button id="bg" aria-label="Change background">🖼️</button>
 </div>
 <main>
@@ -197,12 +197,12 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     x.clearRect(0,0,c.width,c.height);
     for (const [a,b,r] of stars) {
       x.globalAlpha = .4 + .6*Math.abs(Math.sin(t/900 + a*20));
-      x.fillStyle = "#fff"; x.beginPath();
+      x.fillStyle = "#e9d5ff"; x.beginPath();
       x.arc(a*c.width, (b*c.height + t*r/150) % c.height, r, 0, 7); x.fill();
     }
     const p = (t % 3500) / 700;
     if (p < 1) {
-      x.globalAlpha = 1-p; x.strokeStyle = "#21f3ff"; x.lineWidth = 2; x.beginPath();
+      x.globalAlpha = 1-p; x.strokeStyle = "#c4a1ff"; x.lineWidth = 2; x.beginPath();
       const sx = c.width*(1-p), sy = c.height*.4*p;
       x.moveTo(sx,sy); x.lineTo(sx+90,sy-35); x.stroke();
     }
