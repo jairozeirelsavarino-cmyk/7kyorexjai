@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile</title>
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap);
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;color:#f6effc;min-height:100vh;background:#1b2236 radial-gradient(at 75% 15%,#8a5a55,transparent 55%),radial-gradient(at 10% 70%,#31566b,transparent 55%);background-attachment:fixed;padding:max(72px,env(safe-area-inset-top)) 16px 40px}
+body.alt{background:#130f26 radial-gradient(at 20% 10%,#5b3a86,transparent 55%),radial-gradient(at 90% 80%,#1d5c68,transparent 55%)}
+main{max-width:430px;margin:auto;display:grid;gap:14px;text-align:center}
+.tools{position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));display:grid;gap:10px}
+button{width:46px;height:46px;border-radius:12px;border:1px solid #fff2;background:#171a22cc;color:#fff;font-size:20px;cursor:pointer}
+.ring{width:128px;height:128px;margin:auto;padding:5px;border-radius:50%;background:conic-gradient(#0ff,#a0f,#fd5,#0ff);box-shadow:0 0 30px #a855f799;animation:spin 8s linear infinite}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#222;animation:spin 8s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring,.ring img{animation:none}}
+h1{font-size:30px}
+.sub{color:#b9b6c6}
+.card{background:#20232acc;border:1px solid #fff2;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:center;text-align:left;backdrop-filter:blur(14px)}
+.card[hidden]{display:none}
+.info{flex:1;min-width:0}
+.info div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#art{width:104px;height:104px;border-radius:12px;object-fit:cover}
+#label{color:#4ade80;font-size:13px;font-weight:600}
+.bar{height:7px;background:#fff2;border-radius:9px;margin:12px 0 5px}
+#fill{height:100%;width:0;background:#22c55e;border-radius:9px}
+.times{display:flex;justify-content:space-between;font-size:12px;color:#aaa}
+.pic{position:relative;width:72px;height:72px;flex:none}
+#mini{width:100%;height:100%;border-radius:50%}
+#dot{position:absolute;right:0;bottom:0;width:20px;height:20px;border-radius:50%;border:4px solid #20232a;background:#80848e}
+#tag{font-size:12px;border:1px solid #fff3;border-radius:20px;padding:2px 9px;margin-left:6px}
+nav{justify-content:center;flex-wrap:wrap;border-radius:40px}
+a{color:inherit}
+nav a{text-decoration:none;font-weight:600;font-size:14px;padding:4px 6px}
+
+/* neon orbit theme */
+body{background:#07031a radial-gradient(at 50% 0,#3b0f6f,transparent 60%) fixed}
+body.alt{background:#020f14 radial-gradient(at 50% 0,#06545c,transparent 60%) fixed}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ring{width:150px;height:150px;background:conic-gradient(#21f3ff,#8b3dff,#ff3dbb,#ffd36b,#21f3ff);box-shadow:0 0 25px #ff3dbbaa,0 0 70px #8b3dffaa;animation-duration:4s}
+.ring img{animation-duration:4s}
+h1{font:800 34px Unbounded,system-ui,sans-serif;background:linear-gradient(90deg,#21f3ff,#ff3dbb,#ffd36b,#21f3ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 12px #ff3dbb88);overflow-wrap:anywhere}
+@keyframes flow{to{background-position:300%}}
+.card{border:2px solid transparent;background:linear-gradient(#120b2bdd,#120b2bdd) padding-box,linear-gradient(120deg,#21f3ff,#8b3dff44,#ff3dbb) border-box;box-shadow:0 10px 40px #8b3dff44;transition:transform .15s}
+#label{color:#21f3ff}
+#fill{background:linear-gradient(90deg,#21f3ff,#ff3dbb);box-shadow:0 0 10px #ff3dbb}
+nav a{border:1px solid #8b3dff;border-radius:20px;padding:6px 12px}
+nav a:hover,nav a:focus-visible{background:#8b3dff;box-shadow:0 0 16px #8b3dff}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="tools">
+<button id="snd" aria-label="Play or pause music">🔇</button>
+<button id="bg" aria-label="Change background">🖼️</button>
+</div>
+<main>
+<div class="ring"><img id="avatar" alt="Avatar"></div>
+<h1 id="name">Loading…</h1>
+<p class="sub">📍 <span id="bio"></span></p>
+
+<section class="card" id="music" hidden>
+<img id="art" alt="Album cover">
+<div class="info">
+<div id="label"></div>
+<div><a id="song" target="_blank" rel="noopener"></a></div>
+<div class="sub" id="artist"></div>
+<div class="bar"><div id="fill"></div></div>
+<div class="times"><span id="now"></span><span id="end"></span></div>
+</div>
+</section>
+
+<section class="card">
+<div class="pic"><img id="mini" alt=""><span id="dot"></span></div>
+<div class="info">
+<div><b id="user"></b><span id="tag" hidden></span></div>
+<div class="sub" id="status">Connecting…</div>
+<div class="sub" id="activity"></div>
+</div>
+</section>
+
+<nav class="card" id="links"></nav>
+</main>
+
+<script>
+// ===== EDIT THIS =====
+const ID = "1190506159556276267";
+const BIO = "somewhere on the internet";
+const LINKS = {           // empty ones stay hidden
+  Discord: "https://discord.com/users/" + ID,
+  Instagram: "", Steam: "", Spotify: "", Twitch: "",
+  YouTube: "", TikTok: "", X: "", GitHub: ""
+};
+// Optional: upload music.mp3 and bg.jpg next to this file
+// =====================
+
+const $ = id => document.getElementById(id);
+$("bio").textContent = BIO;
+for (const [n, url] of Object.entries(LINKS)) if (url) {
+  const a = Object.assign(document.createElement("a"), {href:url, textContent:n, target:"_blank", rel:"noopener"});
+  $("links").append(a);
+}
+
+const audio = new Audio("music.mp3"); audio.loop = true;
+$("snd").onclick = () => {
+  if (audio.paused) audio.play().then(() => $("snd").textContent = "🔊").catch(() => alert("Upload a music.mp3 file first."));
+  else { audio.pause(); $("snd").textContent = "🔇"; }
+};
+const photo = new Image();
+photo.onload = () => document.body.style.background = "linear-gradient(#0007,#0007), url(bg.jpg) center/cover fixed";
+photo.src = "bg.jpg";
+$("bg").onclick = () => { document.body.style.background = ""; document.body.classList.toggle("alt"); };
+
+let track = null;
+try { track = JSON.parse(localStorage.getItem("track")); } catch {}
+let live = false;
+const fmt = ms => { const s = Math.max(0, Math.floor(ms/1000)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+
+function tick() {
+  if (!track) return;
+  const len = track.timestamps.end - track.timestamps.start;
+  const pos = live ? Math.min(Date.now() - track.timestamps.start, len) : len;
+  $("fill").style.width = pos/len*100 + "%";
+  $("now").textContent = fmt(pos); $("end").textContent = fmt(len);
+}
+function showTrack() {
+  if (!track) return;
+  $("music").hidden = false;
+  $("label").textContent = live ? "Listening now" : "Last played";
+  $("art").src = track.album_art_url;
+  $("song").textContent = track.song;
+  $("song").href = "https://open.spotify.com/track/" + track.track_id;
+  $("artist").textContent = track.artist.replaceAll(";", ",");
+  tick();
+}
+
+function render(d) {
+  const u = d.discord_user;
+  const pic = u.avatar
+    ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
+    : "https://cdn.discordapp.com/embed/avatars/0.png";
+  $("avatar").src = $("mini").src = pic;
+  document.title = $("name").textContent = u.global_name || u.username;
+  $("user").textContent = u.username;
+  const tag = u.primary_guild && u.primary_guild.tag;
+  $("tag").hidden = !tag; $("tag").textContent = tag || "";
+  const s = {online:["Online","#23a55a"], idle:["Idle","#f0b232"], dnd:["Do not disturb","#f23f43"], offline:["Offline","#80848e"]}[d.discord_status];
+  $("status").textContent = s[0]; $("dot").style.background = s[1];
+  const custom = d.activities.find(a => a.type === 4);
+  const game = d.activities.find(a => a.type !== 4 && a.name !== "Spotify");
+  $("activity").textContent = game ? "Playing " + game.name : (custom && custom.state) || "";
+  live = !!d.spotify;
+  if (d.spotify) { track = d.spotify; try { localStorage.setItem("track", JSON.stringify(track)); } catch {} }
+  showTrack();
+}
+
+function connect() {
+  const ws = new WebSocket("wss://api.lanyard.rest/socket");
+  let beat;
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.op === 1) {
+      ws.send(JSON.stringify({op:2, d:{subscribe_to_id:ID}}));
+      beat = setInterval(() => ws.send('{"op":3}'), m.d.heartbeat_interval);
+    } else if (m.op === 0 && m.d.discord_user) render(m.d);
+    else if (m.op === 0) {
+      $("name").textContent = "Not found";
+      $("status").textContent = "Join discord.gg/lanyard, then refresh.";
+    }
+  };
+  ws.onclose = () => { clearInterval(beat); setTimeout(connect, 5000); };
+}
+
+// Fallback if the live socket is slow or blocked
+let loaded = false;
+const realRender = render;
+render = d => { loaded = true; realRender(d); };
+function fail(msg) { $("name").textContent = "Not connected"; $("status").textContent = msg; }
+setTimeout(async () => {
+  if (loaded) return;
+  try {
+    const j = await (await fetch("https://api.lanyard.rest/v1/users/" + ID)).json();
+    j.success ? render(j.data) : fail("Join discord.gg/lanyard, then refresh.");
+  } catch { fail("Can't reach Lanyard here. Open the published github.io link in Safari."); }
+}, 4000);
+
+// Stars, shooting streaks and card tilt
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const c = $("sky"), x = c.getContext("2d");
+  const size = () => { c.width = innerWidth; c.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const stars = Array.from({length:130}, () => [Math.random(), Math.random(), Math.random()*1.8+.3]);
+  (function draw(t = 0) {
+    x.clearRect(0,0,c.width,c.height);
+    for (const [a,b,r] of stars) {
+      x.globalAlpha = .4 + .6*Math.abs(Math.sin(t/900 + a*20));
+      x.fillStyle = "#fff"; x.beginPath();
+      x.arc(a*c.width, (b*c.height + t*r/150) % c.height, r, 0, 7); x.fill();
+    }
+    const p = (t % 3500) / 700;
+    if (p < 1) {
+      x.globalAlpha = 1-p; x.strokeStyle = "#21f3ff"; x.lineWidth = 2; x.beginPath();
+      const sx = c.width*(1-p), sy = c.height*.4*p;
+      x.moveTo(sx,sy); x.lineTo(sx+90,sy-35); x.stroke();
+    }
+    requestAnimationFrame(draw);
+  })();
+  for (const el of document.querySelectorAll(".card")) {
+    el.onpointermove = e => { const r = el.getBoundingClientRect();
+      el.style.transform = `perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`; };
+    el.onpointerleave = el.onpointerup = el.onpointercancel = () => el.style.transform = "";
+  }
+}
+showTrack(); connect(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
