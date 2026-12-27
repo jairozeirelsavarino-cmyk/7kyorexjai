@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Profile</title>
 <style>
-@import url(https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap);
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,sans-serif;color:#f6effc;min-height:100vh;background:#0d0420 radial-gradient(at 75% 15%,#6b21a8,transparent 55%),radial-gradient(at 10% 70%,#4c1d95,transparent 55%);background-attachment:fixed;padding:max(72px,env(safe-area-inset-top)) 16px 40px}
+body{font-family:system-ui,sans-serif;color:#f6effc;min-height:100vh;background:#0d0420 radial-gradient(at 75% 15%,#6b21a8,transparent 55%),radial-gradient(at 10% 70%,#4c1d95,transparent 55%);background-attachment:fixed;padding:max(24px,env(safe-area-inset-top)) 16px 40px}
 body.alt{background:#130f26 radial-gradient(at 20% 10%,#5b3a86,transparent 55%),radial-gradient(at 90% 80%,#6d28d9,transparent 55%)}
 main{max-width:430px;margin:auto;display:grid;gap:14px;text-align:center}
 .tools{position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));display:grid;gap:10px}
@@ -41,7 +41,7 @@ body.alt{background:#10041f radial-gradient(at 50% 0,#4c1d95,transparent 60%) fi
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .ring{width:150px;height:150px;background:conic-gradient(#c4a1ff,#7c3aed,#a855f7,#e9d5ff,#c4a1ff);box-shadow:0 0 25px #a855f7aa,0 0 70px #7c3aedaa;animation-duration:4s}
 .ring img{animation-duration:4s}
-h1{font:800 34px Unbounded,system-ui,sans-serif;background:linear-gradient(90deg,#c4a1ff,#a855f7,#e9d5ff,#c4a1ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 12px #a855f788);overflow-wrap:anywhere}
+h1{background:linear-gradient(90deg,#c4a1ff,#a855f7,#e9d5ff,#c4a1ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 12px #a855f788);overflow-wrap:anywhere}
 @keyframes flow{to{background-position:300%}}
 .card{border:2px solid transparent;background:linear-gradient(#1a0b33dd,#1a0b33dd) padding-box,linear-gradient(120deg,#c4a1ff,#7c3aed44,#a855f7) border-box;box-shadow:0 10px 40px #7c3aed44;transition:transform .15s}
 #label{color:#c4a1ff}
@@ -49,14 +49,25 @@ h1{font:800 34px Unbounded,system-ui,sans-serif;background:linear-gradient(90deg
 nav a{border:1px solid #7c3aed;border-radius:20px;padding:6px 12px}
 nav a:hover,nav a:focus-visible{background:#7c3aed;box-shadow:0 0 16px #7c3aed}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
+
+/* gothic theme */
+.ring,.ring img{animation:none}
+body{font-family:Figtree,system-ui,sans-serif}
+h1{font:700 34px/1.2 Figtree,system-ui,sans-serif;color:#f3e8ff;background:none;animation:none;filter:none;text-shadow:0 0 18px #a855f7}
+h1+.sub{font-style:italic;color:#e9d5ff;text-wrap:balance}
+.card{border:1px solid #a855f766;background:#1a0b33e6;box-shadow:none}
+#music{border-radius:56px 56px 18px 18px;flex-direction:column;text-align:center;padding-top:28px}
+#music .info{width:100%}
+#art{width:150px;height:150px;border-radius:75px 75px 12px 12px}
+nav.card{background:none;border:0;padding:4px}
+#friends{display:block;text-align:center}
+#friends h2{font-size:18px;margin-bottom:12px}
+#friends ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#friends li{border:1px solid #a855f7;border-radius:20px;padding:6px 14px;background:#7c3aed33}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<div class="tools">
-<button id="snd" aria-label="Play or pause music">🎧</button>
-<button id="bg" aria-label="Change background">🖼️</button>
-</div>
 <main>
 <div class="ring"><img id="avatar" alt="Avatar"></div>
 <h1 id="name">Loading…</h1>
@@ -82,6 +93,11 @@ nav a:hover,nav a:focus-visible{background:#7c3aed;box-shadow:0 0 16px #7c3aed}
 </div>
 </section>
 
+<section class="card" id="friends">
+<h2>real ones</h2>
+<ul><li>kyo</li><li>astra</li><li>kaz</li><li>rex</li><li>vaux</li></ul>
+</section>
+
 <nav class="card" id="links"></nav>
 </main>
 
@@ -94,7 +110,7 @@ const LINKS = {           // empty ones stay hidden
   Instagram: "", Steam: "", Spotify: "", Twitch: "",
   YouTube: "", TikTok: "", X: "", GitHub: ""
 };
-// Optional: upload music.mp3 and bg.jpg next to this file
+// Optional: upload bg.jpg next to this file
 // =====================
 
 const $ = id => document.getElementById(id);
@@ -104,15 +120,9 @@ for (const [n, url] of Object.entries(LINKS)) if (url) {
   $("links").append(a);
 }
 
-const audio = new Audio("music.mp3"); audio.loop = true;
-$("snd").onclick = () => {
-  if (audio.paused) audio.play().then(() => $("snd").textContent = "🔊").catch(() => alert("Upload a music.mp3 file first."));
-  else { audio.pause(); $("snd").textContent = "🔇"; }
-};
 const photo = new Image();
 photo.onload = () => document.body.style.background = "linear-gradient(#0007,#0007), url(bg.jpg) center/cover fixed";
 photo.src = "bg.jpg";
-$("bg").onclick = () => { document.body.style.background = ""; document.body.classList.toggle("alt"); };
 
 let track = null;
 try { track = JSON.parse(localStorage.getItem("track")); } catch {}
@@ -200,19 +210,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       x.fillStyle = "#e9d5ff"; x.beginPath();
       x.arc(a*c.width, (b*c.height + t*r/150) % c.height, r, 0, 7); x.fill();
     }
-    const p = (t % 3500) / 700;
-    if (p < 1) {
-      x.globalAlpha = 1-p; x.strokeStyle = "#c4a1ff"; x.lineWidth = 2; x.beginPath();
-      const sx = c.width*(1-p), sy = c.height*.4*p;
-      x.moveTo(sx,sy); x.lineTo(sx+90,sy-35); x.stroke();
-    }
     requestAnimationFrame(draw);
   })();
-  for (const el of document.querySelectorAll(".card")) {
-    el.onpointermove = e => { const r = el.getBoundingClientRect();
-      el.style.transform = `perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`; };
-    el.onpointerleave = el.onpointerup = el.onpointercancel = () => el.style.transform = "";
-  }
 }
 showTrack(); connect(); setInterval(tick, 1000);
 </script>
